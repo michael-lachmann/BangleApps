@@ -291,7 +291,9 @@ function editTimer(idx, a) {
       return;
     }
     g.clear();
-    require("textinput").input({text:""}).then(result => {
+    const textInput = require("textinput");
+    const digitsKeyboard = textInput.generateKeyboard(textInput.createCharSet("0123456789", ["ok", "cncl"]));
+    textInput.input({text:"", keyboardMain: digitsKeyboard}).then(result => {
       if (result) {
         // Parse timer input: M, MM, MMSS, or HMMSS
         let hrs = 0, mins, secs = 0;
@@ -670,7 +672,9 @@ function editAlarm(idx, a) {
       return;
     }
     g.clear();
-    require("textinput").input({text:""}).then(result => {
+    const textInput = require("textinput");
+    const digitsKeyboard = textInput.generateKeyboard(textInput.createCharSet("0123456789", ["ok", "cncl"]));
+    textInput.input({text:"", keyboardMain: digitsKeyboard}).then(result => {
       if (result) {
         // Parse time input: H, HH, HMM, or HHMM
         let hrs, mins;
