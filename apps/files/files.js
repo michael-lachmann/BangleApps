@@ -152,35 +152,58 @@ function showSortAppsMenu() {
   const sorterMenu = {
     '': {
       'title': /*LANG*/'App Sorter',
+      fontHeight: 16,
     },
     '< Back': () => showMainMenu(),
-    /*LANG*/'Sort: manually': ()=> showSortAppsManually(),
-    'Sort: alph. ASC': () => {
-      E.showMessage(/*LANG*/'Sorting:\nAlphabetically\nascending ...');
-      sortAlphabet(false);
-    },
-    'Sort: alph. DESC': () => {
-      E.showMessage(/*LANG*/'Sorting:\nAlphabetically\ndescending ...');
-      sortAlphabet(true);
-    }
+    /*LANG*/'Manual': ()=> showSortAppsManually(),
+    /*LANG*/'Alphabetic': ()=> showAlphMenu(),
   };
   E.showMenu(sorterMenu);
 }
 
-function showSortAppsManually(selectedApp) {
+function showAlphMenu() {
+  const alphMenu = {
+    '': {
+      'title': /*LANG*/'Alphabetic Sort',
+      fontHeight: 16,
+    },
+    '< Back': () => showSortAppsMenu(),
+    /*LANG*/'Ascending': () => {
+      E.showMessage(/*LANG*/'Sorting:\nAlphabetically\nascending ...');
+      sortAlphabet(false);
+    },
+    /*LANG*/'Descending': () => {
+      E.showMessage(/*LANG*/'Sorting:\nAlphabetically\ndescending ...');
+      sortAlphabet(true);
+    }
+  };
+  E.showMenu(alphMenu);
+}
+
+let manualOrderShown = false;
+
+function showSortAppsManually() {
+  // Restore saved manual order when entering from the sorter menu
+  if (!manualOrderShown) {
+    const savedOrder = store.readJSON('manual_order.json', 1);
+    if (savedOrder && savedOrder.apps) restoreManualOrder(savedOrder);
+    manualOrderShown = true;
+  }
+
   const appsSorterMenu = {
     '': {
       'title': /*LANG*/'Sort: manually',
+      fontHeight: 16,
     },
-    '< Back': () => showSortAppsMenu(),
+    '< Back': () => {
+      saveManualOrder();
+      manualOrderShown = false;
+      showSortAppsMenu();
+    },
   };
   let appList = getAppsList();
   if (appList.length > 0) {
     appList.forEach(app => {
-      const appIndex = appList.findIndex(a => a.id === app.id);
-      const isHighlighted = selectedApp && selectedApp.id === app.id;
-      
-      appsSorterMenu[app.name] = isHighlighted ? "selected" : undefined;
       appsSorterMenu[app.name] = () => showRepositionMenu(app);
     });
   } else {
@@ -191,6 +214,27 @@ function showSortAppsManually(selectedApp) {
     };
   }
   E.showMenu(appsSorterMenu);
+}
+
+function saveManualOrder() {
+  const apps = getAppsList();
+  const order = {};
+  apps.forEach((app, index) => {
+    order[app.id] = index;
+  });
+  store.writeJSON('manual_order.json', { apps: order });
+}
+
+function restoreManualOrder(savedOrder) {
+  if (!savedOrder || !savedOrder.apps) return;
+  
+  const apps = getAppsList();
+  apps.forEach(app => {
+    if (savedOrder.apps[app.id] !== undefined) {
+      setSortorder(app, savedOrder.apps[app.id]);
+    }
+  });
+  store.erase('launch.cache.json');
 }
 
 function showRepositionMenu(app) {
