@@ -143,7 +143,7 @@ function getScene(n) {
     g.reset();
     g.setBgColor("#9ce3e8").setColor(0).clear();
     g.setFontAlign(0,0).setFont("12x20");
-    g.drawString("See time in\nother places with\nWorld Clock.\nClick on a city to move there.", 88,78);
+    g.drawString("See time in\nother places with\nWorld Clock.\nClick on\na city to move there.", 88,78);
   };  
   if (n==10) return function() {
     g.reset();

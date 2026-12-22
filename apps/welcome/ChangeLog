@@ -19,4 +19,4 @@
 0.15: Move welcome app to bottom of app list after completion
 0.16: Fix .info file corruption - use write() with JSON.stringify() instead of writeJSON()
 0.17: Fix version numbering
-0.16: Add more info about apps
+0.18: Add more info about apps
