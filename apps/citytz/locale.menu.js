@@ -4,9 +4,6 @@
 // Settings app's addExtensions() hook. Filename must be <= 28 characters.
 (function(menu, open) {
   menu[/*LANG*/"City"] = function() {
-    open(function(back) {
-      // Load the city picker settings
-      load("citytz.settings.js");
-    });
+    open(eval(require("Storage").read("citytz.settings.js")));
   };
 })
