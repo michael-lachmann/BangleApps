@@ -1,0 +1,11 @@
+{
+  "id": "touchfb",
+  "name": "Touch Feedback",
+  "version": "0.01",
+  "description": "Highlights the touched row in menus and the launcher",
+  "icon": "app.png",
+  "type": "bootloader",
+  "tags": "system",
+  "supports": ["BANGLEJS2"],
+  "storage": [{"name":"touchfb.boot.js","url":"boot.js"}]
+}
