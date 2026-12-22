@@ -25,7 +25,7 @@ function fade(col, callback) {
 }
 
 
-var SCENE_COUNT=10;
+var SCENE_COUNT=13;
 function getScene(n) {
   if (n==0) return function() {
     g.reset().setBgColor(0).clearRect(0,0,176,176);
@@ -142,6 +142,7 @@ function getScene(n) {
     g.drawString("Multi Timer.",88,60).setFontAlign(0,-1);
   };
   if (n==9) return function() {
+    var x = 88, y = -35, h = 80;
     g.reset();
     g.setBgColor("#9ce3e8").setColor(0).clear();
     g.setFontAlign(0,0).setFont("12x20");
@@ -216,7 +217,7 @@ function getScene(n) {
 
     setInterval(draw,50);
   };
-  if (n==9) return function() {
+  if (n==12) return function() {
     g.reset();
     g.setBgColor("#ffffff");g.clear();
     g.setFontAlign(0,0);
