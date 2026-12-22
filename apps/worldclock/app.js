@@ -14,10 +14,13 @@ if (!cities || !cities.cities) {
   S.writeJSON("worldclock.json", cities);
 }
 
-// If no city is selected but system timezone is set, try to find a matching city
-// and add it to the display list
+// If no timezone has been configured yet and the system offset isn't UTC
+// (the default/unset value), try to find a matching city and add it to the list.
+// Note: an explicit "Automatic" selection writes citytz.json with city:null and
+// must not trigger auto-add.
 var currentCity = citytz.selected();
-if (!currentCity) {
+var tzConfig = S.readJSON("citytz.json", true);
+if (!currentCity && !tzConfig && -new Date().getTimezoneOffset() !== 0) {
   var match = citytz.findByOffset(Date.now());
   if (match && cities.cities.indexOf(match) === -1) {
     cities.cities.unshift(match);
@@ -95,11 +98,6 @@ var touchHandler = function(btn, e) {
     E.showPrompt("Switch watch to\n" + cityName + "?").then(function(v) {
       if (v) {
         citytz.select(cityName);
-        // Ensure the selected city is in our display list
-        if (cities.cities.indexOf(cityName) === -1) {
-          cities.cities.unshift(cityName);
-          S.writeJSON("worldclock.json", cities);
-        }
       }
       load("worldclock.app.js"); // also redraws after "No"
     });

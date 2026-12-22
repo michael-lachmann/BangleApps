@@ -5,3 +5,4 @@
 0.05: Fix city not showing in world clock.
 0.06: Extract pickerMenu() into lib.js for reuse by worldclock
 0.07: Add findByOffset() to find city matching system timezone
+0.08: Prefer cities with matching DST behaviour in findByOffset()

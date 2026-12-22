@@ -229,16 +229,26 @@ function pickerMenu(onSelect, onBack, options) {
 }
 
 // Find the first city whose current offset (including DST) matches the
-// system timezone at the given UTC time. Returns city name or null.
+// system timezone at the given UTC time. Prefers cities whose DST behaviour
+// also matches the system (based on offsets 6 months apart). Returns city
+// name or null.
 function findByOffset(utcMs) {
   var d = load();
   // System timezone offset in minutes (negative, as per JS convention)
   var sysOffsetMin = -new Date(utcMs).getTimezoneOffset();
+  var halfYear = 182 * 86400000;
+  var sysOtherMin = -new Date(utcMs + halfYear).getTimezoneOffset();
   var cities = d.cities;
+  var fallback = null;
   for (var i = 0; i < cities.length; i++) {
-    if (localMinutes(cities[i][0], utcMs) === sysOffsetMin) return cities[i][0];
+    var name = cities[i][0];
+    if (localMinutes(name, utcMs) !== sysOffsetMin) continue;
+    // Offset at another time of year indicates whether DST is observed
+    var cityOtherMin = localMinutes(name, utcMs + halfYear);
+    if ((cityOtherMin !== sysOffsetMin) === (sysOtherMin !== sysOffsetMin)) return name;
+    if (!fallback) fallback = name;
   }
-  return null;
+  return fallback;
 }
 
 module.exports = {
