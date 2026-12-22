@@ -241,8 +241,8 @@ function showRepositionMenu(app) {
   const W = g.getWidth();
   const buttons = [
     {x:0,    y:44,  w:W/2, label:'Top',    move:(i,n)=>0},
-    {x:W/2,  y:44,  w:W/2, label:'Bottom', move:(i,n)=>n-1},
-    {x:0,    y:88,  w:W/2, label:'Up',     move:(i,n)=>Math.max(0,i-1)},
+    {x:0,    y:88,  w:W/2, label:'Bottom', move:(i,n)=>n-1},
+    {x:W/2,  y:44,  w:W/2, label:'Up',     move:(i,n)=>Math.max(0,i-1)},
     {x:W/2,  y:88,  w:W/2, label:'Down',   move:(i,n)=>Math.min(n-1,i+1)},
     {x:0,    y:132, w:W,   label:'Done'}
   ];
