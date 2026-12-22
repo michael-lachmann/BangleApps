@@ -26,3 +26,4 @@
 0.22: Fix touch handling - use same font size for hints as swipe indicator
 0.23: Revert
 0.24: New Swipe strings
+0.25: No hard mode

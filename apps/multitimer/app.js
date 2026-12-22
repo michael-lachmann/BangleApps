@@ -346,10 +346,6 @@ function editTimer(idx, a) {
       //menu glitch? setTimeout required here
       onchange: () => setTimeout(editTime, 0, encodeTime(t))
     },
-    "Hard Mode": {
-      value: a.data.hm,
-      onchange: v => setHM(a, v),
-    },
     "Vibrate": require("buzz_menu").pattern(a.vibrate, v => a.vibrate = v),
     "Delete After Expiration": {
       value: !!a.del,
@@ -718,10 +714,6 @@ function editAlarm(idx, a) {
     "Days": {
       value: "SMTWTFS".split("").map((d,n)=>a.dow&(1<<n)?d:".").join(""),
       onchange: () => editDOW(a.dow, d=>{a.dow=d;editAlarm(idx,a);})
-    },
-    "Hard Mode": {
-      value: a.data.hm,
-      onchange: v => setHM(a, v),
     },
     "Vibrate": require("buzz_menu").pattern(a.vibrate, v => a.vibrate = v),
     "Delete After Expiration": {
