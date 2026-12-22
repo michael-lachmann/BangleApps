@@ -2,7 +2,7 @@
   "id": "welcome",
   "name": "Welcome",
   "shortName": "Welcome",
-  "version": "0.15",
+  "version": "0.16",
   "author": "gfwilliams",
   "description": "Appears at first boot and explains how to use Bangle.js",
   "icon": "app.png",

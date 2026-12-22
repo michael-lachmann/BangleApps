@@ -135,6 +135,18 @@ function getScene(n) {
   };
   if (n==8) return function() {
     g.reset();
+    g.setBgColor("#e89ce1").setColor(0).clear();
+    g.setFontAlign(0,0).setFont("12x20");
+    g.drawString("Set alarms and\ntimers with\nMulti Timer.", 88,78);
+  };
+  if (n==9) return function() {
+    g.reset();
+    g.setBgColor("#9ce3e8").setColor(0).clear();
+    g.setFontAlign(0,0).setFont("12x20");
+    g.drawString("See time in\nother places with\nWorld Clock.\nClick on a city to move there.", 88,78);
+  };  
+  if (n==10) return function() {
+    g.reset();
     g.setBgColor("#ff0000").setColor(0).clear();
     g.setFont("12x20").setFontAlign(0,0);
     var x = 88;
