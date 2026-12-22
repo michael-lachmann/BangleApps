@@ -41,17 +41,19 @@ function getCity(name) {
 // dowNumber: 0=first, 1=second, 2=third, 3=fourth, 4=last
 // Returns the day-of-month (1-based)
 function nthDow(year, month, dowNumber, dow) {
-  // Find first occurrence of dow in month
-  var first = new Date(Date.UTC(year, month, 1));
-  var firstDow = first.getUTCDay();
-  var day = 1 + ((dow - firstDow + 7) % 7);
-  if (dowNumber < 4) {
-    return day + dowNumber * 7;
-  }
-  // "last" - find the last one
-  var last = new Date(Date.UTC(year, month + 1, 0)); // last day of month
-  var lastDow = last.getUTCDay();
-  return last.getUTCDate() - ((lastDow - dow + 7) % 7);
+  var first = utcDay(year, month, 1);
+  var day = 1 + ((dow - (first + 4) % 7 + 7) % 7);
+  if (dowNumber < 4) return day + dowNumber * 7;
+  var last = utcDay(year, month + 1, 1) - 1;
+  return last - first + 1 - (((last + 4) % 7 - dow + 7) % 7);
+}
+
+// Days since 1970-01-01 (month is 0-11, or 12 for next January)
+function utcDay(y, m, d) {
+  if (m > 11) { y++; m -= 12; }
+  if (m < 2) y--;
+  return 365*y + Math.floor(y/4) - Math.floor(y/100) + Math.floor(y/400) +
+    Math.floor((153*((m + 10) % 12) + 2) / 5) + d - 1 - 719468;
 }
 
 // Compute UTC timestamp (ms) when DST transition happens for a given year
@@ -66,17 +68,17 @@ function dstTransitionsUTC(year, rule, offsetMin, dstOffset) {
 
   // DST start: local time = startTimeOfDay, convert to UTC by subtracting standard offset
   var startDay = nthDow(year, sMonth, sDowNum, sDow) + sOff;
-  var startUTC = Date.UTC(year, sMonth, startDay, 0, sTime) - offsetMin * 60000;
+  var startUTC = utcDay(year, sMonth, startDay) * 86400000 + sTime * 60000 - offsetMin * 60000;
 
   // DST end: local time = endTimeOfDay in DST (standard+dstOffset), convert to UTC
   // Try same year first
   var endDay = nthDow(year, eMonth, eDowNum, eDow) + eOff;
-  var endUTC = Date.UTC(year, eMonth, endDay, 0, eTime) - (offsetMin + dstOffset) * 60000;
+  var endUTC = utcDay(year, eMonth, endDay) * 86400000 + eTime * 60000 - (offsetMin + dstOffset) * 60000;
 
   // If end is before start, it's in the next year (southern hemisphere pattern)
   if (endUTC <= startUTC) {
     endDay = nthDow(year + 1, eMonth, eDowNum, eDow) + eOff;
-    endUTC = Date.UTC(year + 1, eMonth, endDay, 0, eTime) - (offsetMin + dstOffset) * 60000;
+    endUTC = utcDay(year + 1, eMonth, endDay) * 86400000 + eTime * 60000 - (offsetMin + dstOffset) * 60000;
   }
 
   return { start: startUTC, end: endUTC };
@@ -98,7 +100,7 @@ function localMinutes(city, utcMs) {
   if (!rule) return offsetMin;
 
   var date = new Date(utcMs);
-  var year = date.getUTCFullYear();
+  var year = date.getFullYear();
 
   // Check this year's DST period
   var t = dstTransitionsUTC(year, rule, offsetMin, 60);

@@ -33,7 +33,7 @@ function draw() {
   g.setFont("6x8", 2);
   var month = require("locale").month(d, 1);
   var dow = require("locale").dow(d, 1);
-  g.drawString(dow + " " + month + " " + d.getUTCDate(), g.getWidth()/2, 55, true);
+  g.drawString(dow + " " + month + " " + d.getDate(), g.getWidth()/2, 55, true);
 
   // Draw city list
   var y = 80;
@@ -44,21 +44,14 @@ function draw() {
     if (y > g.getHeight() - 10) return; // no more room
 
     var offsetMin = citytz.localMinutes(cityName, utcNow);
-    // Create a date shifted to the city's timezone, then read UTC fields
-    var cityDate = new Date(utcNow + offsetMin * 60000);
-
-    // Format time manually from UTC fields to avoid system timezone double-offset
-    var hh = cityDate.getUTCHours();
-    var mm = cityDate.getUTCMinutes();
+    // Minutes since 1970 in the city's time (no UTC Date methods needed)
+    var mins = Math.floor(utcNow / 60000) + offsetMin;
+    var m = mins % 1440;
+    var hh = Math.floor(m / 60), mm = m % 60;
     var cityTime = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
 
-    // Calculate day difference using UTC dates
-    var localDay = d.getUTCDate();
-    var cityDay = cityDate.getUTCDate();
-    var dayDiff = cityDay - localDay;
-    // Handle wrap-around
-    if (dayDiff > 15) dayDiff -= 30;
-    if (dayDiff < -15) dayDiff += 30;
+    var localMins = Math.floor(utcNow / 60000) - d.getTimezoneOffset();
+    var dayDiff = Math.floor(mins / 1440) - Math.floor(localMins / 1440);
 
     var dayStr = dayDiff > 0 ? "+" + dayDiff : dayDiff < 0 ? String(dayDiff) : "";
 
@@ -91,8 +84,8 @@ var touchHandler = function(btn, e) {
     E.showPrompt("Switch watch to\n" + cityName + "?").then(function(v) {
       if (v) {
         citytz.select(cityName);
-        load("worldclock.app.js");
       }
+      load("worldclock.app.js"); // also redraws after "No"
     });
   }
 };
@@ -104,8 +97,7 @@ Bangle.setUI({
     var menu = {
       "": { "title": "World Clock" },
       "< Back": function() {
-        Bangle.setUI("clock");
-        draw();
+        load("worldclock.app.js");
       },
       "Add City": function() {
         var available = citytz.list().filter(function(c) {
@@ -119,7 +111,7 @@ Bangle.setUI({
           addMenu[c] = function() {
             cities.cities.push(c);
             S.writeJSON("worldclock.json", cities);
-            pushMenu(menu);
+            load("worldclock.app.js");
           };
         });
         pushMenu(addMenu);
@@ -132,8 +124,8 @@ Bangle.setUI({
           if (v) {
             cities.cities = cities.cities.filter(function(x) { return x !== c; });
             S.writeJSON("worldclock.json", cities);
-            pushMenu(menu);
           }
+          load("worldclock.app.js");
         });
       };
     });
