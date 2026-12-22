@@ -35,6 +35,29 @@ Const.APP_DATES_CSV = "appdates.csv";
   Const.APP_SOURCECODE_URL = `https://github.com/${username}/BangleApps/tree/master/apps`;
 })();
 
+// Always check the server for fresh copies of this site's files
+const originalOpen = XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+  originalOpen.call(this, method, url, ...rest);
+  if (new URL(url, location.href).origin === location.origin)
+    this.setRequestHeader("Cache-Control", "no-cache");
+};
+
+// Reload the app list without reloading the page
+const refreshButton = document.createElement("button");
+refreshButton.className = "btn";
+refreshButton.textContent = "Refresh apps";
+document.getElementById("connectmydevice").before(refreshButton);
+
+refreshButton.onclick = () => {
+  httpGet(Const.APPS_JSON_FILE).then(text => {
+    appJSON = JSON.parse(text).filter(app => app); // drops the trailing null
+    appJSONLoadedHandler(); // redraws the Library
+    if (device.appsInstalled.length) refreshMyApps();
+    showToast("App list refreshed", "success");
+  }).catch(err => showToast("Refresh failed: " + err, "error"));
+};
+
 // When a device is found, filter the apps accordingly
 function onFoundDeviceInfo(deviceId, deviceVersion) {
   var fwURL = "#", fwExtraText = "";
