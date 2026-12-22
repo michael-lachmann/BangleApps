@@ -20,3 +20,4 @@
 0.16: Add delete button to digits-only keyboard
 0.17: Display timer as H:MM:SS (remove separate seconds line)
 0.18: Hide Hard Mode on Bangle.js 2; show navigation hints (Tim/Cro/Alm) at bottom
+0.19: Update navigation hints to show adjacent screens only; use same font size as swipe
