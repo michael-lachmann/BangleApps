@@ -148,6 +148,86 @@ function apply() {
   return true;
 }
 
+// Build a continent > country > city picker menu.
+// onSelect(cityName) is called when a city is chosen.
+// onBack() is called for the back button at the top level.
+// options.exclude: array of city names to hide (e.g. already added in worldclock)
+// options.title: title for the top-level menu (default "Select City")
+// options.showAutomatic: show "Automatic" option at top (default false)
+// options.onAutomatic: callback for Automatic selection
+function pickerMenu(onSelect, onBack, options) {
+  options = options || {};
+  var d = load();
+  var exclude = options.exclude || [];
+  var title = options.title || "Select City";
+
+  // Build continent -> country -> cities tree, excluding filtered cities
+  var tree = {};
+  d.cities.forEach(function(c) {
+    if (exclude.indexOf(c[0]) !== -1) return;
+    var continent = c[3] || "Other";
+    var country = c[4] || "Unknown";
+    if (!tree[continent]) tree[continent] = {};
+    if (!tree[continent][country]) tree[continent][country] = [];
+    tree[continent][country].push(c);
+  });
+
+  var continents = Object.keys(tree).sort();
+
+  function showContinentMenu() {
+    var menu = {
+      "": { "title": title },
+      "< Back": onBack
+    };
+
+    if (options.showAutomatic && options.onAutomatic) {
+      menu["Automatic"] = options.onAutomatic;
+    }
+
+    continents.forEach(function(cont) {
+      (function(c) {
+        menu[c] = function() { showCountryMenu(c); };
+      })(cont);
+    });
+
+    E.showMenu(menu);
+  }
+
+  function showCountryMenu(continent) {
+    var menu = {
+      "": { "title": continent },
+      "< Back": showContinentMenu
+    };
+
+    var countries = Object.keys(tree[continent]).sort();
+    countries.forEach(function(country) {
+      var cities = tree[continent][country];
+      cities.sort(function(a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+      menu[country] = function() { showCityMenu(continent, country); };
+    });
+
+    E.showMenu(menu);
+  }
+
+  function showCityMenu(continent, country) {
+    var menu = {
+      "": { "title": country },
+      "< Back": function() { showCountryMenu(continent); }
+    };
+
+    var cities = tree[continent][country];
+    cities.forEach(function(c) {
+      (function(cityName) {
+        menu[cityName] = function() { onSelect(cityName); };
+      })(c[0]);
+    });
+
+    E.showMenu(menu);
+  }
+
+  showContinentMenu();
+}
+
 module.exports = {
   list: list,
   selected: selected,
@@ -155,5 +235,6 @@ module.exports = {
   getCity: getCity,
   localMinutes: localMinutes,
   apply: apply,
-  load: load
+  load: load,
+  pickerMenu: pickerMenu
 };

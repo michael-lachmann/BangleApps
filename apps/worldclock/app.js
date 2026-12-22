@@ -91,52 +91,51 @@ var touchHandler = function(btn, e) {
 };
 
 // Menu for adding/removing cities
-Bangle.setUI({
-  mode: "custom",
-  btn: function() {
-    var menu = {
-      "": { "title": "World Clock" },
-      "< Back": function() {
-        load("worldclock.app.js");
-      },
-      "Add City": function() {
-        var available = citytz.list().filter(function(c) {
-          return cities.cities.indexOf(c) === -1;
-        });
-        var addMenu = {
-          "": { "title": "Add City" },
-          "< Back": function() { pushMenu(menu); }
-        };
-        available.forEach(function(c) {
-          addMenu[c] = function() {
-            cities.cities.push(c);
-            S.writeJSON("worldclock.json", cities);
-            load("worldclock.app.js");
-          };
-        });
-        pushMenu(addMenu);
-      }
-    };
-    // Remove cities
-    cities.cities.forEach(function(c) {
-      menu["Remove " + c] = function() {
-        E.showPrompt("Remove " + c + "?").then(function(v) {
+function showWorldClockMenu() {
+  var menu = {
+    "": { "title": "World Clock" },
+    "< Back": function() {
+      load("worldclock.app.js");
+    },
+    "Add City": function() {
+      citytz.pickerMenu(
+        function onSelect(cityName) {
+          cities.cities.push(cityName);
+          S.writeJSON("worldclock.json", cities);
+          load("worldclock.app.js");
+        },
+        function() {
+          showWorldClockMenu();
+        },
+        {
+          title: "Add City",
+          exclude: cities.cities
+        }
+      );
+    }
+  };
+  // Remove cities
+  cities.cities.forEach(function(c) {
+    (function(cityName) {
+      menu["Remove " + cityName] = function() {
+        E.showPrompt("Remove " + cityName + "?").then(function(v) {
           if (v) {
-            cities.cities = cities.cities.filter(function(x) { return x !== c; });
+            cities.cities = cities.cities.filter(function(x) { return x !== cityName; });
             S.writeJSON("worldclock.json", cities);
           }
           load("worldclock.app.js");
         });
       };
-    });
-    pushMenu(menu);
-  },
-  touch: touchHandler
-});
-
-function pushMenu(menu) {
+    })(c);
+  });
   E.showMenu(menu);
 }
+
+Bangle.setUI({
+  mode: "custom",
+  btn: showWorldClockMenu,
+  touch: touchHandler
+});
 
 // Clean up on exit
 Bangle.on("lock", function(locked) {
