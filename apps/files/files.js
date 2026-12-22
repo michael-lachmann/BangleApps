@@ -234,55 +234,55 @@ function showRepositionMenu(app) {
   // Clear screen and draw UI
   g.reset().fillRect(0, 0, 240, 240).setColor(-1);
   g.setFontAlign(0, 0).setFont('6x8', 2);
-  g.drawString(app.name, 120, 25);
+  g.drawString(app.name, 120, 20);
   g.setFont('6x8', 1);
-  g.drawString(`Position: ${position}/${total}`, 120, 50);
+  g.drawString(`Position: ${position}/${total}`, 120, 45);
   
-  // Button dimensions - making them bigger with proper spacing
+  // Button dimensions
   const btnWidth = 110;
-  const btnHeight = 50;
-  const gap = 10;
-  const startY = 70;
+  const btnHeight = 40;
+  const gap = 5;
   
   function drawButton(x, y, label, icon) {
     // White filled button with black border
     g.setColor(1,1,1).fillRect(x, y, x + btnWidth, y + btnHeight);
     g.setColor(0,0,0).drawRect(x, y, x + btnWidth, y + btnHeight);
     g.setFontAlign(0, 0);
-    // Icon at top of button
+    // Icon centered
     g.setFont('6x8', 2);
-    g.drawString(icon, x + btnWidth/2, y + btnHeight/3);
-    // Label at bottom
+    g.drawString(icon, x + btnWidth/2, y + btnHeight/2);
+    // Label below icon
     g.setFont('6x8', 1);
-    g.drawString(label, x + btnWidth/2, y + btnHeight - 8);
+    g.drawString(label, x + btnWidth/2, y + btnHeight - 5);
   }
   
-  // Grid layout - top row, then up/down row, then cancel at bottom
-  const leftX = 10;
-  const rightX = 120;
+  // Grid layout - 3x2 grid with cancel spanning bottom
+  const x1 = 10;
+  const x2 = 120;
+  const y1 = 60;
+  const y2 = y1 + btnHeight + gap;
+  const y3 = y2 + btnHeight + gap;
   
   // Top row: Top and Bottom buttons
-  drawButton(leftX, startY, 'Top', '^');
-  drawButton(rightX, startY, 'Bottom', 'v');
+  drawButton(x1, y1, 'Top', '^');
+  drawButton(x2, y1, 'Bot', 'v');
   
   // Second row: Up and Down buttons
-  drawButton(leftX, startY + btnHeight + gap, 'Up', '^');
-  drawButton(rightX, startY + btnHeight + gap, 'Down', 'v');
+  drawButton(x1, y2, 'Up', '^');
+  drawButton(x2, y2, 'Dwn', 'v');
   
-  // Bottom: Cancel button centered
-  const cancelX = (240 - btnWidth) / 2;
-  const cancelY = startY + (btnHeight + gap) * 2;
-  drawButton(cancelX, cancelY, 'Cancel', 'X');
+  // Bottom: Cancel button (full width)
+  drawButton(10, y3, 'Cancel', 'X');
   
   // Touch handling
   function onTouch(x, y) {
-    if (y >= startY && y < startY + btnHeight) {
-      if (x >= leftX && x < leftX + btnWidth) reposition('top');
-      else if (x >= rightX && x < rightX + btnWidth) reposition('bottom');
-    } else if (y >= startY + btnHeight + gap && y < startY + btnHeight*2 + gap) {
-      if (x >= leftX && x < leftX + btnWidth) reposition('up');
-      else if (x >= rightX && x < rightX + btnWidth) reposition('down');
-    } else if (y >= cancelY && y < cancelY + btnHeight) {
+    if (y >= y1 && y < y1 + btnHeight) {
+      if (x >= x1 && x < x1 + btnWidth) reposition('top');
+      else if (x >= x2 && x < x2 + btnWidth) reposition('bottom');
+    } else if (y >= y2 && y < y2 + btnHeight) {
+      if (x >= x1 && x < x1 + btnWidth) reposition('up');
+      else if (x >= x2 && x < x2 + btnWidth) reposition('down');
+    } else if (y >= y3 && y < y3 + btnHeight) {
       reposition('cancel');
     }
   }
