@@ -9,3 +9,4 @@
 0.08: Add internationalisation of dates
 0.09: Rewrite to use citytz for DST-aware city times, add/remove cities, tap to switch
 0.10: Fix city clock display - format time from UTC fields to avoid system timezone double-offset
+0.11: Fix city not showing again

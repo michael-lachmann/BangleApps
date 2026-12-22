@@ -2,7 +2,7 @@
   "id": "citytz",
   "name": "City Timezone",
   "shortName": "City TZ",
-  "version": "0.04",
+  "version": "0.05",
   "author": "michael-lachmann",
   "description": "Select a city to set your watch's timezone with automatic DST. Adds a City entry to Settings > System > Locale.",
   "icon": "app.png",
