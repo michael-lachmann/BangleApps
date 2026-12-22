@@ -3,8 +3,9 @@
 
   citytz.pickerMenu(
     function onSelect(cityName) {
-      // City selected - save and reload Settings to apply
+      // City selected - save and apply
       citytz.select(cityName);
+      citytz.apply();
       load("setting.app.js");
     },
     back,
@@ -13,6 +14,7 @@
       showAutomatic: true,
       onAutomatic: function() {
         citytz.select(null);
+        citytz.apply();
         load("setting.app.js");
       }
     }

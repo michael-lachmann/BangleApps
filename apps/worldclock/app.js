@@ -98,6 +98,7 @@ var touchHandler = function(btn, e) {
     E.showPrompt("Switch watch to\n" + cityName + "?").then(function(v) {
       if (v) {
         citytz.select(cityName);
+        citytz.apply();
       }
       load("worldclock.app.js"); // also redraws after "No"
     });

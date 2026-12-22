@@ -37,12 +37,15 @@ function showMenuWithFeedback(menu) {
       const i = Math.floor((e.y - R.y + scroll) / H);
       if (e.y < R.y || i < 0 || i >= count) return; // title or empty space
       sel = i;
-      const y = R.y + i*H - scroll;
-      // Draw filled highlight rectangle (same style as launcher)
+      // Redraw the row with the highlight background
       g.reset().setClipRect(R.x, R.y, R.x2, R.y2);
-      g.setColor(g.theme.bgH).fillRect(R.x+7, y+2, R.x2-7, y+H-3);
-      // Redraw the row content on top
-      m.scroller.drawItem(i);
+      const oldBg = g.theme.bg;
+      g.theme.bg = g.theme.bgH;
+      try {
+        m.scroller.drawItem(i);
+      } finally {
+        g.theme.bg = oldBg;
+      }
       g.setClipRect(0, 0, g.getWidth()-1, g.getHeight()-1);
     } else if (Math.abs(e.x-startX) > 6 || Math.abs(e.y-startY) > 6) {
       clear(); // scrolling, not tapping

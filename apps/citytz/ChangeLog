@@ -6,3 +6,5 @@
 0.06: Extract pickerMenu() into lib.js for reuse by worldclock
 0.07: Add findByOffset() to find city matching system timezone
 0.08: Prefer cities with matching DST behaviour in findByOffset()
+0.09: Fix DST rules for Mexico City, Santiago, Auckland, Wellington, Cairo
+      Apply timezone immediately on selection; restore Automatic timezone at runtime

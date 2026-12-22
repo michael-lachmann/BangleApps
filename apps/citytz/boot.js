@@ -3,6 +3,7 @@
 
 (function() {
   if (!E.setDST) return; // firmware too old
+  if (!global._citytzSetTimeZone) global._citytzSetTimeZone = E.setTimeZone;
   var s = require("Storage").readJSON("citytz.json", true);
   if (!s || !s.city) return; // automatic - do nothing
 

@@ -125,13 +125,20 @@ function localMinutes(city, utcMs) {
 // Apply the timezone to the system using E.setDST or E.setTimeZone
 function apply() {
   var name = selected();
-  if (!name) return false; // automatic
+  if (!name) {
+    // Automatic: clear DST and restore the original setTimeZone so the
+    // phone/Gadgetbridge can set the timezone again
+    if (E.setDST) E.setDST(0,0,0,0,0,0,0,0,0,0,0,0);
+    if (global._citytzSetTimeZone) E.setTimeZone = global._citytzSetTimeZone;
+    return false;
+  }
 
   var cityData = getCity(name);
   if (!cityData) return false;
 
   var offsetMin = cityData[1];
   var ruleId = cityData[2];
+  if (!global._citytzSetTimeZone) global._citytzSetTimeZone = E.setTimeZone;
 
   if (ruleId) {
     var d = load();
@@ -139,12 +146,16 @@ function apply() {
     if (rule) {
       // E.setDST(dstOffset, timezone, ...rule)
       E.setDST.apply(E, [60, offsetMin].concat(rule));
+      // Prevent Gadgetbridge or other apps from overriding the timezone
+      E.setTimeZone = function(){};
       return true;
     }
   }
 
   // No DST rule - use fixed timezone (E.setTimeZone takes hours)
+  E.setTimeZone = global._citytzSetTimeZone;
   E.setTimeZone(offsetMin / 60);
+  E.setTimeZone = function(){};
   return true;
 }
 
