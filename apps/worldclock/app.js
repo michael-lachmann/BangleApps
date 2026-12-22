@@ -14,17 +14,24 @@ if (!cities || !cities.cities) {
   S.writeJSON("worldclock.json", cities);
 }
 
-// If no timezone has been configured yet and the system offset isn't UTC
-// (the default/unset value), try to find a matching city and add it to the list.
-// Note: an explicit "Automatic" selection writes citytz.json with city:null and
-// must not trigger auto-add.
+// Ensure the currently selected city is in the display list
 var currentCity = citytz.selected();
-var tzConfig = S.readJSON("citytz.json", true);
-if (!currentCity && !tzConfig && -new Date().getTimezoneOffset() !== 0) {
-  var match = citytz.findByOffset(Date.now());
-  if (match && cities.cities.indexOf(match) === -1) {
-    cities.cities.unshift(match);
+if (currentCity) {
+  if (cities.cities.indexOf(currentCity) === -1) {
+    cities.cities.unshift(currentCity);
     S.writeJSON("worldclock.json", cities);
+  }
+} else {
+  // No city selected: if no timezone has been configured yet (no citytz.json,
+  // so not an explicit "Automatic" selection) and the system offset isn't UTC
+  // (the default/unset value), try to find a matching city and add it.
+  var tzConfig = S.readJSON("citytz.json", true);
+  if (!tzConfig && -new Date().getTimezoneOffset() !== 0) {
+    var match = citytz.findByOffset(Date.now());
+    if (match && cities.cities.indexOf(match) === -1) {
+      cities.cities.unshift(match);
+      S.writeJSON("worldclock.json", cities);
+    }
   }
 }
 
