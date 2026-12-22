@@ -9,3 +9,8 @@
 0.09: Fix DST rules for Mexico City, Santiago, Auckland, Wellington, Cairo
       Apply timezone immediately on selection; restore Automatic timezone at runtime
 0.10: Show current city in locale menu label and picker (* prefix)
+0.11: Expand to 79 cities covering all requested UTC offsets (-11 to +13)
+      Add: Pago Pago, St. John's, Bogotá, Caracas, Halifax, Praia, UTC,
+      Lisbon, Brussels, Jerusalem, Johannesburg, Tehran, Kabul, Karachi,
+      Kathmandu, Dhaka, Yangon, Hong Kong, Manila, Nouméa, Nuku'alofa
+      Add IL DST rule (last Friday Mar to last Sunday Oct)
