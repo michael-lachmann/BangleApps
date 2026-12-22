@@ -285,7 +285,7 @@ function showRepositionMenu(app) {
 function setSortorder(app, val) {
   const info = store.readJSON(app.id + '.info', 1);
   info.sortorder = val;
-  store.writeJSON(app.id + '.info', info);
+  store.write(app.id + '.info', JSON.stringify(info));
 }
 
 // Same order as the launcher: sortorder first, then name
