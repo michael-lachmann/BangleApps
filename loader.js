@@ -35,12 +35,13 @@ Const.APP_DATES_CSV = "appdates.csv";
   Const.APP_SOURCECODE_URL = `https://github.com/${username}/BangleApps/tree/master/apps`;
 })();
 
-// Always check the server for fresh copies of this site's files
+// Add a unique query to this site's requests, so cached copies aren't reused
 const originalOpen = XMLHttpRequest.prototype.open;
 XMLHttpRequest.prototype.open = function(method, url, ...rest) {
-  originalOpen.call(this, method, url, ...rest);
-  if (new URL(url, location.href).origin === location.origin)
-    this.setRequestHeader("Cache-Control", "no-cache");
+  const u = new URL(url, location.href);
+  if (u.origin === location.origin)
+    u.searchParams.set("nocache", Date.now());
+  originalOpen.call(this, method, u.href, ...rest);
 };
 
 // Reload the app list without reloading the page
