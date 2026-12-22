@@ -137,15 +137,29 @@ function getScene(n) {
     g.reset();
     g.setBgColor("#e89ce1").setColor(0).clear();
     g.setFontAlign(0,0).setFont("12x20");
-    g.drawString("Set alarms and\ntimers with\nMulti Timer.", 88,78);
+    g.drawString("Set alarms and\ntimers with", 88,78);
+    g.setFontAlign(0,0).setFont("6x15:2");
+    g.drawString("Multi Timer.",88,60).setFontAlign(0,-1);
   };
   if (n==9) return function() {
     g.reset();
     g.setBgColor("#9ce3e8").setColor(0).clear();
     g.setFontAlign(0,0).setFont("12x20");
-    g.drawString("See time in\nother places with\nWorld Clock.\nClick on\na city to move there.", 88,78);
+      animate([
+      ()=>{g.drawString("See time in\nother places with\nWorld Clock.",x,y+=h);},
+      0,0,
+      ()=>{g.drawString("Click on a city\nto move there.",x,y+=h);},
+    ],400);
   };  
   if (n==10) return function() {
+    g.reset();
+    g.setBgColor("#e4f872").setColor(0).clear();
+    g.setFontAlign(0,0).setFont("12x20");
+    g.drawString("Arrange app order\nwith", 88,78);
+    g.setFontAlign(0,0).setFont("6x15:2");
+    g.drawString("AppManager.",88,60).setFontAlign(0,-1);
+  };
+  if (n==11) return function() {
     g.reset();
     g.setBgColor("#ff0000").setColor(0).clear();
     g.setFont("12x20").setFontAlign(0,0);
