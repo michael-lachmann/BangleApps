@@ -284,6 +284,36 @@ function editTimer(idx, a) {
     setUI();
   }
 
+  function editTime(currentValue) {
+    const kbapp = require("Storage").read("textinput");
+    if (kbapp == undefined) {
+      kbAlert();
+      return;
+    }
+    g.clear();
+    require("textinput").input({text:""}).then(result => {
+      if (result) {
+        // Parse time input: H, HH, HMM, or HHMM
+        let hrs, mins;
+        if (result.length <= 2) {
+          // Just hours
+          hrs = parseInt(result);
+          mins = 0;
+        } else if (result.length <= 4) {
+          // HMM or HHMM
+          hrs = parseInt(result.substring(0, result.length - 2));
+          mins = parseInt(result.substring(result.length - 2));
+        }
+        if (hrs !== undefined && mins !== undefined && hrs >= 0 && hrs <= 23 && mins >= 0 && mins <= 59) {
+          t.hrs = hrs;
+          t.mins = mins;
+          a.timer = encodeTime(t);
+        }
+      }
+      editTimer(idx, a);
+    });
+  }
+
   const menu = {
     "": { "title": "Timer" },
     "< Back": () => {
@@ -304,19 +334,10 @@ function editTimer(idx, a) {
         a.on = v;
       }
     },
-    "Hours": {
-      value: t.hrs, min: 0, max: 23, wrap: true,
-      onchange: v => {
-        t.hrs = v;
-        a.timer = encodeTime(t);
-      }
-    },
-    "Minutes": {
-      value: t.mins, min: 0, max: 59, wrap: true,
-      onchange: v => {
-        t.mins = v;
-        a.timer = encodeTime(t);
-      }
+    "Time": {
+      value: ("0" + t.hrs).substr(-2) + ":" + ("0" + t.mins).substr(-2),
+      //menu glitch? setTimeout required here
+      onchange: () => setTimeout(editTime, 0, encodeTime(t))
     },
     "Seconds": {
       value: t.secs, min: 0, max: 59, wrap: true,
@@ -637,6 +658,36 @@ function editAlarm(idx, a) {
     setUI();
   }
 
+  function editTime() {
+    const kbapp = require("Storage").read("textinput");
+    if (kbapp == undefined) {
+      kbAlert();
+      return;
+    }
+    g.clear();
+    require("textinput").input({text:""}).then(result => {
+      if (result) {
+        // Parse time input: H, HH, HMM, or HHMM
+        let hrs, mins;
+        if (result.length <= 2) {
+          // Just hours
+          hrs = parseInt(result);
+          mins = 0;
+        } else if (result.length <= 4) {
+          // HMM or HHMM
+          hrs = parseInt(result.substring(0, result.length - 2));
+          mins = parseInt(result.substring(result.length - 2));
+        }
+        if (hrs !== undefined && mins !== undefined && hrs >= 0 && hrs <= 23 && mins >= 0 && mins <= 59) {
+          t.hrs = hrs;
+          t.mins = mins;
+          a.t = encodeTime(t);
+        }
+      }
+      editAlarm(idx, a);
+    });
+  }
+
   const menu = {
     "": { "title": "Alarm" },
     "< Back": () => {
@@ -653,24 +704,10 @@ function editAlarm(idx, a) {
         a.on = v;
       }
     },
-    "Hours": {
-      value: t.hrs, min: 0, max: 23, wrap: true,
-      format: v => {
-        // Show 12h or 24h based on locale settings
-        const mer = require("locale").meridian(new Date(1999,1,1,v,0,0));
-        return mer ? (v%12||12) + mer : v;
-      },
-      onchange: v => {
-        t.hrs = v;
-        a.t = encodeTime(t);
-      }
-    },
-    "Minutes": {
-      value: t.mins, min: 0, max: 59, wrap: true,
-      onchange: v => {
-        t.mins = v;
-        a.t = encodeTime(t);
-      }
+    "Time": {
+      value: ("0" + t.hrs).substr(-2) + ":" + ("0" + t.mins).substr(-2),
+      //menu glitch? setTimeout required here
+      onchange: () => setTimeout(editTime, 0)
     },
     "Repeat": {
       value: a.rp,
