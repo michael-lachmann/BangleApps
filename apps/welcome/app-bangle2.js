@@ -254,7 +254,7 @@ setWatch(()=>{
     var info = require("Storage").readJSON("welcome.info", 1);
     if (info) {
       info.sortorder = 10000; // large number to put it at the end
-      require("Storage").writeJSON("welcome.info", info);
+      require("Storage").write("welcome.info", JSON.stringify(info));
     }
     load();
   }

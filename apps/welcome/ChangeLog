@@ -17,4 +17,6 @@
 0.13: Mods for Bangle.js 2
 0.14: Turn off and run later to use softOff to time is set right
 0.15: Move welcome app to bottom of app list after completion
+0.16: Fix .info file corruption - use write() with JSON.stringify() instead of writeJSON()
+0.17: Fix version numbering
 0.16: Add more info about apps
