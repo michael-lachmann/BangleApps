@@ -122,8 +122,7 @@ function drawTimers() {
       }
       if (idx == timers.length+1) {
         g.setColor(g.theme.bg).fillRect({x:r.x+4,y:r.y+2,w:r.w-8, h:r.h-4, r:5})
-        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("<   Swipe   >",r.x+(r.w/2),r.y+(r.h/2)-8);
-        g.setFont("6x8:2").drawString("Alm   Cro",r.x+(r.w/2),r.y+(r.h/2)+8);
+        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("< Swipe >",r.x+(r.w/2),r.y+(r.h/2));
       }
       else if (idx > 0 && idx < timers.length+1) {
         if (timers[idx-1].on == true) {
@@ -424,8 +423,7 @@ function drawSw() {
       }
       if (idx == sw.length+1) {
         g.setColor(g.theme.bg).fillRect({x:r.x+4,y:r.y+2,w:r.w-8, h:r.h-4, r:5})
-        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("<   Swipe   >",r.x+(r.w/2),r.y+(r.h/2)-8);
-        g.setFont("6x8:2").drawString("Tim    Alm",r.x+(r.w/2),r.y+(r.h/2)+8);
+        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("< Swipe >",r.x+(r.w/2),r.y+(r.h/2));
       }
       else if (idx > 0 && idx < sw.length+1) {
         if (sw[idx-1].on == true) {
@@ -594,8 +592,7 @@ function drawAlarms() {
       }
       if (idx == alarms.length+1) {
         g.setColor(g.theme.bg).fillRect({x:r.x+4,y:r.y+2,w:r.w-8, h:r.h-4, r:5})
-        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("<   Swipe   >",r.x+(r.w/2),r.y+(r.h/2)-8);
-        g.setFont("6x8:2").drawString("Cro  Tim",r.x+(r.w/2),r.y+(r.h/2)+8);
+        .setColor(g.theme.fg).setFont("6x8:2").setFontAlign(0,0).drawString("< Swipe >",r.x+(r.w/2),r.y+(r.h/2));
       }
       else if (idx > 0 && idx < alarms.length+1){
         drawMenuItem(formatAlarmTime(alarms[idx-1].t));
@@ -776,7 +773,7 @@ function setUI() {
 }
 
 function onDrag(e) {
-  if (layer < 0) return;
+  if (layer < 0) return; // Don't handle drag in menus
   if (!drag) { // start dragging
     drag = {x: e.x, y: e.y};
   }
