@@ -19,3 +19,4 @@
 0.18: Minor code improvements
 0.19: Fix step count bug when runs are resumed after a long time
 0.20: Bump exstats module - show active time, not elapsed
+0.21: Add units setting (Auto/Metric/Imperial) for distance, speed, and altitude

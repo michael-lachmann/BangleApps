@@ -17,6 +17,7 @@
     B5: "step",
     B6: "caden",
     paceLength: 1000, // TODO: Default to either 1km or 1mi based on locale
+    units: "auto", // "auto", "metric", or "imperial"
     notify: {
       dist: {
         increment: 0,
@@ -68,6 +69,15 @@
         saveSettings();
       }
     };
+  menu[/*LANG*/"Units"] = {
+    value: ["auto", "metric", "imperial"].indexOf(settings.units || "auto"),
+    min: 0, max: 2,
+    format: v => ["Auto (locale)", "Metric", "Imperial"][v],
+    onchange: v => {
+      settings.units = ["auto", "metric", "imperial"][v];
+      saveSettings();
+    }
+  };
   var notificationsMenu = {
     '< Back': function() { E.showMenu(menu) },
   }

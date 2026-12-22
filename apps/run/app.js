@@ -22,6 +22,7 @@ let settings = Object.assign({
   B5: "step",
   B6: "caden",
   paceLength: 1000,
+  units: "auto", // "auto", "metric", or "imperial"
   notify: {
     dist: {
       value: 0,
@@ -37,8 +38,52 @@ let settings = Object.assign({
     },
   },
 }, require("Storage").readJSON("run.json", 1) || {});
+
+// Determine units based on settings or locale
+function getUnits() {
+  if (settings.units !== "auto") return settings.units;
+  // Use locale to determine units
+  const lang = locale.lang || "en_GB";
+  // Check if locale uses imperial units (en_US, en_GB imperial, etc.)
+  if (lang.startsWith("en_US") || lang.includes("imperial")) return "imperial";
+  return "metric";
+}
+
 var statIDs = [settings.B1,settings.B2,settings.B3,settings.B4,settings.B5,settings.B6].filter(s=>s!=="");
 var exs = ExStats.getStats(statIDs, settings);
+
+// Override getString for distance and speed stats to use our units
+const units = getUnits();
+if (units === "imperial") {
+  if (exs.stats.dist) {
+    const origGetDist = exs.stats.dist.getString;
+    exs.stats.dist.getString = function() {
+      const meters = this.getValue();
+      const miles = meters / 1609.34;
+      if (miles < 0.2) {
+        const yards = meters / 0.9144;
+        return Math.round(yards) + "yd";
+      }
+      return miles.toFixed(2) + "mi";
+    };
+  }
+  if (exs.stats.speed) {
+    exs.stats.speed.getString = function() {
+      const kph = this.getValue();
+      const mph = kph / 1.60934;
+      return mph.toFixed(1) + "mph";
+    };
+  }
+  if (exs.stats.altg || exs.stats.altb) {
+    const altStat = exs.stats.altg || exs.stats.altb;
+    altStat.getString = function() {
+      const meters = this.getValue();
+      if (meters === undefined) return "-";
+      const feet = meters * 3.28084;
+      return Math.round(feet) + "ft";
+    };
+  }
+}
 // ---------------------------
 
 function setStatus(running) {
