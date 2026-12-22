@@ -33,7 +33,7 @@ function draw() {
   g.setFont("6x8", 2);
   var month = require("locale").month(d, 1);
   var dow = require("locale").dow(d, 1);
-  g.drawString(dow + " " + month + " " + d.getDate(), g.getWidth()/2, 55, true);
+  g.drawString(dow + " " + month + " " + d.getUTCDate(), g.getWidth()/2, 55, true);
 
   // Draw city list
   var y = 80;
@@ -44,11 +44,16 @@ function draw() {
     if (y > g.getHeight() - 10) return; // no more room
 
     var offsetMin = citytz.localMinutes(cityName, utcNow);
+    // Create a date shifted to the city's timezone, then read UTC fields
     var cityDate = new Date(utcNow + offsetMin * 60000);
-    var cityTime = require("locale").time(cityDate, 1);
 
-    // Calculate day difference
-    var localDay = d.getDate();
+    // Format time manually from UTC fields to avoid system timezone double-offset
+    var hh = cityDate.getUTCHours();
+    var mm = cityDate.getUTCMinutes();
+    var cityTime = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+
+    // Calculate day difference using UTC dates
+    var localDay = d.getUTCDate();
     var cityDay = cityDate.getUTCDate();
     var dayDiff = cityDay - localDay;
     // Handle wrap-around
