@@ -25,3 +25,4 @@
 0.21: Restore navigation hints; fix drag handler to not interfere with taps
 0.22: Fix touch handling - use same font size for hints as swipe indicator
 0.23: Revert
+0.24: New Swipe strings
