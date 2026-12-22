@@ -1,3 +1,4 @@
+
 const store = require('Storage');
 
 function showMainMenu() {
@@ -193,128 +194,69 @@ function showSortAppsManually(selectedApp) {
 }
 
 function showRepositionMenu(app) {
-  const list = getAppsList();
-  const currentIndex = list.findIndex(a => a.id === app.id);
-  const position = currentIndex + 1;
-  const total = list.length;
-  
-  function reposition(action) {
-    let newIndex = currentIndex;
-    
-    switch(action) {
-      case 'top':
-        newIndex = 0;
-        break;
-      case 'bottom':
-        newIndex = total - 1;
-        break;
-      case 'up':
-        newIndex = Math.max(0, currentIndex - 1);
-        break;
-      case 'down':
-        newIndex = Math.min(total - 1, currentIndex + 1);
-        break;
-      case 'cancel':
-        showSortAppsManually();
-        return;
-    }
-    
-    if (newIndex !== currentIndex) {
-      const appInfo = list.splice(currentIndex, 1)[0];
-      list.splice(newIndex, 0, appInfo);
-      
-      list.forEach((a, i) => {
-        setSortorder(a, i);
-      });
-    }
-    
-    showSortAppsManually(app);
+  const W = g.getWidth();
+  const buttons = [
+    {x:0,    y:44,  w:W/2, label:'Top',    move:(i,n)=>0},
+    {x:W/2,  y:44,  w:W/2, label:'Bottom', move:(i,n)=>n-1},
+    {x:0,    y:88,  w:W/2, label:'Up',     move:(i,n)=>Math.max(0,i-1)},
+    {x:W/2,  y:88,  w:W/2, label:'Down',   move:(i,n)=>Math.min(n-1,i+1)},
+    {x:0,    y:132, w:W,   label:'Done'}
+  ];
+  const done = () => showSortAppsManually();
+
+  function draw() {
+    const list = getAppsList();
+    const pos = list.findIndex(a => a.id === app.id) + 1;
+    g.reset().clear();
+    g.setFontAlign(0,0).setFont('6x8',2).drawString(app.name, W/2, 12);
+    g.drawString(pos+'/'+list.length, W/2, 32);
+    buttons.forEach(b => {
+      g.drawRect(b.x+2, b.y+2, b.x+b.w-3, b.y+41);
+      g.drawString(b.label, b.x+b.w/2, b.y+22);
+    });
   }
-  
-  // Clear screen and draw UI
-  g.reset().fillRect(0, 0, 240, 240).setColor(-1);
-  g.setFontAlign(0, 0).setFont('6x8', 2);
-  g.drawString(app.name, 120, 20);
-  g.setFont('6x8', 1);
-  g.drawString(`Position: ${position}/${total}`, 120, 45);
-  
-  // Button dimensions
-  const btnWidth = 110;
-  const btnHeight = 40;
-  const gap = 5;
-  
-  function drawButton(x, y, label, icon) {
-    // White filled button with black border
-    g.setColor(1,1,1).fillRect(x, y, x + btnWidth, y + btnHeight);
-    g.setColor(0,0,0).drawRect(x, y, x + btnWidth, y + btnHeight);
-    g.setFontAlign(0, 0);
-    // Icon centered
-    g.setFont('6x8', 2);
-    g.drawString(icon, x + btnWidth/2, y + btnHeight/2);
-    // Label below icon
-    g.setFont('6x8', 1);
-    g.drawString(label, x + btnWidth/2, y + btnHeight - 5);
+
+  function press(b) {
+    if (!b.move) return done();
+    const list = getAppsList();
+    const i = list.findIndex(a => a.id === app.id);
+    const item = list.splice(i,1)[0];
+    list.splice(b.move(i, list.length+1), 0, item);
+    list.forEach(setSortorder);
+    store.erase('launch.cache.json'); // make the launcher re-sort
+    draw();
   }
-  
-  // Grid layout - 3x2 grid with cancel spanning bottom
-  const x1 = 10;
-  const x2 = 120;
-  const y1 = 60;
-  const y2 = y1 + btnHeight + gap;
-  const y3 = y2 + btnHeight + gap;
-  
-  // Top row: Top and Bottom buttons
-  drawButton(x1, y1, 'Top', '^');
-  drawButton(x2, y1, 'Bot', 'v');
-  
-  // Second row: Up and Down buttons
-  drawButton(x1, y2, 'Up', '^');
-  drawButton(x2, y2, 'Dwn', 'v');
-  
-  // Bottom: Cancel button (full width)
-  drawButton(10, y3, 'Cancel', 'X');
-  
-  // Touch handling
-  function onTouch(x, y) {
-    if (y >= y1 && y < y1 + btnHeight) {
-      if (x >= x1 && x < x1 + btnWidth) reposition('top');
-      else if (x >= x2 && x < x2 + btnWidth) reposition('bottom');
-    } else if (y >= y2 && y < y2 + btnHeight) {
-      if (x >= x1 && x < x1 + btnWidth) reposition('up');
-      else if (x >= x2 && x < x2 + btnWidth) reposition('down');
-    } else if (y >= y3 && y < y3 + btnHeight) {
-      reposition('cancel');
+
+  Bangle.setUI({ // replaces the menu's touch and button handlers
+    mode: 'custom',
+    btn: done,
+    touch: (_, e) => {
+      const b = buttons.find(b => e.x>=b.x && e.x<b.x+b.w && e.y>=b.y && e.y<b.y+44);
+      if (b) { Bangle.buzz(30); press(b); }
     }
-  }
-  
-  Bangle.on('touch', onTouch);
-  
-  // Button handling - BTN1 and BTN3 cancel, BTN2 does nothing special
-  setWatch(() => reposition('cancel'), BTN1, {repeat: false, debounce: true});
-  setWatch(() => {}, BTN2, {repeat: false});
-  setWatch(() => reposition('cancel'), BTN3, {repeat: false, debounce: true});
+  });
+  draw();
 }
 
 function setSortorder(app, val) {
-  app = store.readJSON(app.id + '.info', 1);
-  app.sortorder = val;
-  store.write(app.id + '.info', JSON.stringify(app));
+  const info = store.readJSON(app.id + '.info', 1);
+  info.sortorder = val;
+  store.writeJSON(app.id + '.info', info);
 }
 
+// Same order as the launcher: sortorder first, then name
 function getAppsList() {
-  return store.list('.info').map((a)=> {
-    let app = store.readJSON(a, 1) || {};
-    if (app.type !== 'widget') {
-      return {id: app.id, name: app.name, sortorder: app.sortorder};
-    }
-  }).filter((a) => a).sort(sortHelper());
+  return store.list(/\.info$/).map(f => store.readJSON(f, 1) || {})
+    .filter(a => a.id && a.type !== 'widget')
+    .map(a => ({id: a.id, name: a.name, sortorder: 0|a.sortorder}))
+    .sort((a,b) => (a.sortorder - b.sortorder) || sortHelper()(a,b));
 }
 
 function sortAlphabet(desc) {
-  let appsSorted = desc ? getAppsList().reverse() : getAppsList();
-  appsSorted.forEach((a, i) => {
-    setSortorder(a, i);
-  });
+  const apps = getAppsList().sort(sortHelper());
+  if (desc) apps.reverse();
+  apps.forEach(setSortorder);
+  store.erase('launch.cache.json');
   showSortAppsMenu();
 }
 
