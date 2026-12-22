@@ -14,3 +14,4 @@
       Lisbon, Brussels, Jerusalem, Johannesburg, Tehran, Kabul, Karachi,
       Kathmandu, Dhaka, Yangon, Hong Kong, Manila, Nouméa, Nuku'alofa
       Add IL DST rule (last Friday Mar to last Sunday Oct)
+0.12: change type to settings so it isn't shown
