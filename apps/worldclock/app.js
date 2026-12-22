@@ -14,6 +14,17 @@ if (!cities || !cities.cities) {
   S.writeJSON("worldclock.json", cities);
 }
 
+// If no city is selected but system timezone is set, try to find a matching city
+// and add it to the display list
+var currentCity = citytz.selected();
+if (!currentCity) {
+  var match = citytz.findByOffset(Date.now());
+  if (match && cities.cities.indexOf(match) === -1) {
+    cities.cities.unshift(match);
+    S.writeJSON("worldclock.json", cities);
+  }
+}
+
 var drawTimeout;
 var lcdHandler;
 
@@ -84,6 +95,11 @@ var touchHandler = function(btn, e) {
     E.showPrompt("Switch watch to\n" + cityName + "?").then(function(v) {
       if (v) {
         citytz.select(cityName);
+        // Ensure the selected city is in our display list
+        if (cities.cities.indexOf(cityName) === -1) {
+          cities.cities.unshift(cityName);
+          S.writeJSON("worldclock.json", cities);
+        }
       }
       load("worldclock.app.js"); // also redraws after "No"
     });

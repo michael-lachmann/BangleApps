@@ -228,6 +228,19 @@ function pickerMenu(onSelect, onBack, options) {
   showContinentMenu();
 }
 
+// Find the first city whose current offset (including DST) matches the
+// system timezone at the given UTC time. Returns city name or null.
+function findByOffset(utcMs) {
+  var d = load();
+  // System timezone offset in minutes (negative, as per JS convention)
+  var sysOffsetMin = -new Date(utcMs).getTimezoneOffset();
+  var cities = d.cities;
+  for (var i = 0; i < cities.length; i++) {
+    if (localMinutes(cities[i][0], utcMs) === sysOffsetMin) return cities[i][0];
+  }
+  return null;
+}
+
 module.exports = {
   list: list,
   selected: selected,
@@ -236,5 +249,6 @@ module.exports = {
   localMinutes: localMinutes,
   apply: apply,
   load: load,
-  pickerMenu: pickerMenu
+  pickerMenu: pickerMenu,
+  findByOffset: findByOffset
 };
