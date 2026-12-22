@@ -18,3 +18,4 @@
 0.14: Update timer time input to support M/MM/MMSS/HMMSS formats
 0.15: Use digits-only keyboard for time input (both timers and alarms)
 0.16: Add delete button to digits-only keyboard
+0.17: Display timer as H:MM:SS (remove separate seconds line)

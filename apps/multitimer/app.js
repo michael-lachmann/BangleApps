@@ -342,16 +342,9 @@ function editTimer(idx, a) {
       }
     },
     "Time": {
-      value: ("0" + t.hrs).substr(-2) + ":" + ("0" + t.mins).substr(-2),
+      value: t.hrs + ":" + ("0" + t.mins).substr(-2) + ":" + ("0" + t.secs).substr(-2),
       //menu glitch? setTimeout required here
       onchange: () => setTimeout(editTime, 0, encodeTime(t))
-    },
-    "Seconds": {
-      value: t.secs, min: 0, max: 59, wrap: true,
-      onchange: v => {
-        t.secs = v;
-        a.timer = encodeTime(t);
-      }
     },
     "Hard Mode": {
       value: a.data.hm,
