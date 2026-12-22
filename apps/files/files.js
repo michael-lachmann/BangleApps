@@ -291,7 +291,7 @@ function setSortorder(app, val) {
 // Same order as the launcher: sortorder first, then name
 function getAppsList() {
   return store.list(/\.info$/).map(f => store.readJSON(f, 1) || {})
-    .filter(a => a.id && a.type !== 'widget')
+    .filter(a => a.id && (!a.type || ['app','clock','launch'].includes(a.type)))
     .map(a => ({id: a.id, name: a.name, sortorder: 0|a.sortorder}))
     .sort((a,b) => (a.sortorder - b.sortorder) || sortHelper()(a,b));
 }
