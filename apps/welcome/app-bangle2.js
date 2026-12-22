@@ -159,9 +159,10 @@ function getScene(n) {
     g.reset();
     g.setBgColor("#e4f872").setColor(0).clear();
     g.setFontAlign(0,-1).setFont("12x20");
-    y += g.drawString("Arrange app order\nwith", 88,y).height;
-    g.setFontAlign(0,-1).setFont("6x15:2");
-    g.drawString("AppManager.",88,y+4).setFontAlign(0,-1);
+    y += g.drawString("Arrange app order\nwith", 88,y);
+    y += g.stringMetrics("Arrange app order\nwith").height;
+    g.setFont("6x15:2");
+    g.drawString("AppManager.",88,y+4);
   };
   if (n==11) return function() {
     g.reset();
