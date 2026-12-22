@@ -134,12 +134,14 @@ function getScene(n) {
     ],400);
   };
   if (n==8) return function() {
+    var y = 50;
     g.reset();
     g.setBgColor("#e89ce1").setColor(0).clear();
-    g.setFontAlign(0,0).setFont("12x20");
-    g.drawString("Set alarms and\ntimers with", 88,78);
-    g.setFontAlign(0,0).setFont("6x15:2");
-    g.drawString("Multi Timer.",88,60).setFontAlign(0,-1);
+    g.setFontAlign(0,-1).setFont("12x20");
+    g.drawString("Set alarms and\ntimers with", 88,y);
+    y += g.stringMetrics("Set alarms and\ntimers with").height; // measured while its font is still set
+    g.setFont("6x15:2");
+    g.drawString("Multi Timer.", 88, y+4);
   };
   if (n==9) return function() {
     var x = 88, y = -35, h = 80;
@@ -153,12 +155,13 @@ function getScene(n) {
     ],400);
   };  
   if (n==10) return function() {
+    var y = 50;
     g.reset();
     g.setBgColor("#e4f872").setColor(0).clear();
-    g.setFontAlign(0,0).setFont("12x20");
-    g.drawString("Arrange app order\nwith", 88,78);
-    g.setFontAlign(0,0).setFont("6x15:2");
-    g.drawString("AppManager.",88,60).setFontAlign(0,-1);
+    g.setFontAlign(0,-1).setFont("12x20");
+    y += g.drawString("Arrange app order\nwith", 88,y).height;
+    g.setFontAlign(0,-1).setFont("6x15:2");
+    g.drawString("AppManager.",88,y+4).setFontAlign(0,-1);
   };
   if (n==11) return function() {
     g.reset();
