@@ -27,3 +27,4 @@
 0.23: Revert
 0.24: New Swipe strings
 0.25: No hard mode
+0.26: Short tap starts/pauses timers and chronos, toggles alarms; long press opens edit menu

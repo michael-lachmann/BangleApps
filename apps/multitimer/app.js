@@ -9,6 +9,9 @@ let drag;
 let timerInt1 = [];
 let timerInt2 = [];
 
+const press = (short, long) => touch =>
+  (touch && touch.type === 2 && long) ? long() : short();
+
 function getCurrentTime() {
   let time = new Date();
   return (
@@ -131,13 +134,38 @@ function drawTimers() {
         else drawMenuItem(formatTime(timers[idx-1].timer));
       }
     },
-    select : (idx) => {
+    select : (idx, touch) => {
       clearInt();
       if (idx == 0) editTimer(-1);
-      else if (idx > 0 && idx < timers.length+1) timerMenu(idx-1);
+      else if (idx > 0 && idx < timers.length+1) press(
+        () => {
+          if (timers[idx-1].on == true) timerMenu(idx-1);
+          else {
+            startTimer(idx-1, timers[idx-1]);
+            s.draw();
+          }
+        },
+        () => timerMenu(idx-1)
+      )(touch);
     }
   });
   setUI();
+}
+
+function startTimer(idx, a) {
+  const timers = require("sched").getAlarms();
+  const timerIdx = [];
+  for (let i = 0; i < timers.length; i++) {
+    if (timers[i].timer && timers[i].appid == "multitimer") {
+      timerIdx.push(i);
+    }
+  }
+  if (!a) a = timers[timerIdx[idx]];
+  a.t = a.timer+getCurrentTime();
+  a.on = true;
+  timers[timerIdx[idx]] = a;
+  require("sched").setAlarms(timers);
+  require("sched").reload();
 }
 
 function timerMenu(idx) {
@@ -215,10 +243,8 @@ function timerMenu(idx) {
           saveAndReload();
         }
         else {
-          a.t = a.timer+getCurrentTime();
-          a.on = true;
-          timers[timerIdx[idx]] = a;
-          saveAndReload();
+          startTimer(idx, a);
+          s.draw();
         }
       }
       //reset
@@ -383,6 +409,20 @@ function readJson() {
   return json;
 }
 
+function toggleSw(idx, a) {
+  const json = readJson();
+  if (a.on == true) {
+    a.t = Date.now()-a.t;
+    a.on = false;
+  }
+  else {
+    a.t == 0 ? a.t = Date.now() : a.t = Date.now()-a.t;
+    a.on = true;
+  }
+  json.sw[idx] = a;
+  require("Storage").writeJSON("multitimer.json", json);
+}
+
 function drawSw() {
   layer = 1;
   const sw = readJson().sw;
@@ -426,10 +466,16 @@ function drawSw() {
         else drawMenuItem(formatTime(sw[idx-1].t));
       }
     },
-    select : (idx) => {
+    select : (idx, touch) => {
       clearInt();
       if (idx == 0) swMenu(sw.length);
-      else if (idx > 0 && idx < sw.length+1) swMenu(idx-1);
+      else if (idx > 0 && idx < sw.length+1) press(
+        () => {
+          toggleSw(idx-1, sw[idx-1]);
+          s.draw();
+        },
+        () => swMenu(idx-1)
+      )(touch);
     }
   });
   setUI();
@@ -520,19 +566,9 @@ function swMenu(idx, a) {
 
       //pause/start
       if (i == 1) {
-        if (a.on == true) {
-          clearInt();
-          a.t = Date.now()-a.t;
-          a.on = false;
-          sw[idx] = a;
-          saveAndReload();
-        }
-        else {
-          a.t == 0 ? a.t = Date.now() : a.t = Date.now()-a.t;
-          a.on = true;
-          sw[idx] = a;
-          saveAndReload();
-        }
+        clearInt();
+        toggleSw(idx, a);
+        s.draw();
       }
       //reset
       if (i == 2) {
@@ -560,11 +596,26 @@ function swMenu(idx, a) {
   setUI();
 }
 
+function toggleAlarm(idx, a) {
+  const alarms = require("sched").getAlarms();
+  const alarmIdx = [];
+  for (let i = 0; i < alarms.length; i++) {
+    if (!alarms[i].timer) {
+      alarmIdx.push(i);
+    }
+  }
+  a.on = !a.on;
+  delete a.last;
+  alarms[alarmIdx[idx]] = a;
+  require("sched").setAlarms(alarms);
+  require("sched").reload();
+}
+
 function drawAlarms() {
   layer = 2;
   const alarms = require("sched").getAlarms().filter(a => !a.timer);
 
-  E.showScroller({
+  const s = E.showScroller({
     h : 40, c : alarms.length+2,
     back : function() {load();},
     draw : (idx, r) => {
@@ -591,10 +642,16 @@ function drawAlarms() {
         drawMenuItem(formatAlarmTime(alarms[idx-1].t));
       }
     },
-    select : (idx) => {
+    select : (idx, touch) => {
       clearInt();
       if (idx == 0) editAlarm(-1);
-      else if (idx > 0 && idx < alarms.length+1) editAlarm(idx-1);
+      else if (idx > 0 && idx < alarms.length+1) press(
+        () => {
+          toggleAlarm(idx-1, alarms[idx-1]);
+          s.draw();
+        },
+        () => editAlarm(idx-1)
+      )(touch);
     }
   });
   setUI();
