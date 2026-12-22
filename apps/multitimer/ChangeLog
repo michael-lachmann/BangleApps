@@ -15,3 +15,4 @@
 0.13: Replace hours/minutes spinners with keyboard time input
       Timers: M, MM, MMSS, or HMMSS (e.g., "30" = 30min, "130" = 1min30sec)
       Alarms: H, HH, HMM, or HHMM (e.g., "7" = 7:00, "1430" = 14:30)
+0.14: Update timer time input to support M/MM/MMSS/HMMSS formats
