@@ -23,3 +23,4 @@
 0.19: Update navigation hints to show adjacent screens only; use same font size as swipe
 0.20: Remove navigation hints (caused touch issues); restore simple swipe indicator
 0.21: Restore navigation hints; fix drag handler to not interfere with taps
+0.22: Fix touch handling - use same font size for hints as swipe indicator
