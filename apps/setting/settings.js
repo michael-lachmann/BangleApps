@@ -37,18 +37,11 @@ function showMenuWithFeedback(menu) {
       const i = Math.floor((e.y - R.y + scroll) / H);
       if (e.y < R.y || i < 0 || i >= count) return; // title or empty space
       sel = i;
-      // Redraw the row with the highlight colors (menu rows use bg2/fg2)
-      g.reset().setClipRect(R.x, R.y, R.x2, R.y2);
-      const oldBg = g.theme.bg2, oldFg = g.theme.fg2;
-      g.theme.bg2 = g.theme.bgH;
-      g.theme.fg2 = g.theme.fg;
-      try {
-        m.scroller.drawItem(i);
-      } finally {
-        g.theme.bg2 = oldBg;
-        g.theme.fg2 = oldFg;
-      }
-      g.setClipRect(0, 0, g.getWidth()-1, g.getHeight()-1);
+      // Redraw the row with inverted colors for visibility
+      const t = g.theme;
+      g.setTheme({bg2: t.fg, fg2: t.bg});
+      m.scroller.drawItem(i);
+      g.setTheme({bg2: t.bg2, fg2: t.fg2});
     } else if (Math.abs(e.x-startX) > 6 || Math.abs(e.y-startY) > 6) {
       clear(); // scrolling, not tapping
     }

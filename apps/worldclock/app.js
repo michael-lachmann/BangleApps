@@ -14,25 +14,11 @@ if (!cities || !cities.cities) {
   S.writeJSON("worldclock.json", cities);
 }
 
-// Ensure the currently selected city is in the display list
-var currentCity = citytz.selected();
-if (currentCity) {
-  if (cities.cities.indexOf(currentCity) === -1) {
-    cities.cities.unshift(currentCity);
-    S.writeJSON("worldclock.json", cities);
-  }
-} else {
-  // No city selected: if no timezone has been configured yet (no citytz.json,
-  // so not an explicit "Automatic" selection) and the system offset isn't UTC
-  // (the default/unset value), try to find a matching city and add it.
-  var tzConfig = S.readJSON("citytz.json", true);
-  if (!tzConfig && -new Date().getTimezoneOffset() !== 0) {
-    var match = citytz.findByOffset(Date.now());
-    if (match && cities.cities.indexOf(match) === -1) {
-      cities.cities.unshift(match);
-      S.writeJSON("worldclock.json", cities);
-    }
-  }
+// Always show the watch's city (guessed from the offset if on Automatic)
+var currentCity = citytz.selected() || citytz.findByOffset(Date.now());
+if (currentCity && cities.cities.indexOf(currentCity) === -1) {
+  cities.cities.unshift(currentCity);
+  S.writeJSON("worldclock.json", cities);
 }
 
 var drawTimeout;

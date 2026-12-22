@@ -15,3 +15,4 @@
 0.14: Don't auto-add city when Automatic is selected or timezone is UTC; remove dead code
 0.15: Apply timezone immediately when switching city
 0.16: Ensure currently selected city is always shown in display list
+0.17: Always show watch city (guessed from offset if on Automatic)
