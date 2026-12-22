@@ -166,11 +166,13 @@ function apply() {
 // options.title: title for the top-level menu (default "Select City")
 // options.showAutomatic: show "Automatic" option at top (default false)
 // options.onAutomatic: callback for Automatic selection
+// options.current: name of currently selected city (shown with * prefix)
 function pickerMenu(onSelect, onBack, options) {
   options = options || {};
   var d = load();
   var exclude = options.exclude || [];
   var title = options.title || "Select City";
+  var current = options.current || null;
 
   // Build continent -> country -> cities tree, excluding filtered cities
   var tree = {};
@@ -229,7 +231,8 @@ function pickerMenu(onSelect, onBack, options) {
     var cities = tree[continent][country];
     cities.forEach(function(c) {
       (function(cityName) {
-        menu[cityName] = function() { onSelect(cityName); };
+        var label = (cityName === current ? "* " : "") + cityName;
+        menu[label] = function() { onSelect(cityName); };
       })(c[0]);
     });
 

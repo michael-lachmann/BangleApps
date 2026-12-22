@@ -11,6 +11,7 @@
     back,
     {
       title: "City Timezone",
+      current: citytz.selected(),
       showAutomatic: true,
       onAutomatic: function() {
         citytz.select(null);

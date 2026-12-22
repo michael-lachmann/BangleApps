@@ -8,3 +8,4 @@
 0.08: Prefer cities with matching DST behaviour in findByOffset()
 0.09: Fix DST rules for Mexico City, Santiago, Auckland, Wellington, Cairo
       Apply timezone immediately on selection; restore Automatic timezone at runtime
+0.10: Show current city in locale menu label and picker (* prefix)
