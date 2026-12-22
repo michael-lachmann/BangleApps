@@ -6,3 +6,4 @@
 0.07: Allow negative numbers when manual-sorting
 0.08: Automatic translation of strings.
 0.09: Added reposition UI with Top/Bottom/Up/Down/Cancel buttons
+0.10: Fixed visibility and moved reposition to sort manually flow
