@@ -30,17 +30,16 @@
     var menu = {
       "": { "title": "City Timezone" },
       "< Back": back,
-      "Automatic": {
-        value: current === null,
-        onchange: function() {
-          S.write("citytz.json", { city: null });
-          load("setting.app.js");
-        }
+      "Automatic": function() {
+        S.write("citytz.json", { city: null });
+        load("setting.app.js");
       }
     };
 
     continents.forEach(function(cont) {
-      menu[cont] = function() { showCountryMenu(cont); };
+      (function(c) {
+        menu[c] = function() { showCountryMenu(c); };
+      })(cont);
     });
 
     E.showMenu(menu);
@@ -56,7 +55,7 @@
     countries.forEach(function(country) {
       var cities = tree[continent][country];
       // Sort cities alphabetically within country
-      cities.sort(function(a, b) { return a[0].localeCompare(b[0]); });
+      cities.sort(function(a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
       menu[country] = function() { showCityMenu(continent, country); };
     });
 

@@ -1,3 +1,4 @@
 0.01: Initial version - city-based timezone with DST support
 0.02: Fix City menu not loading - use eval() for settings.js, load Settings after selection
 0.03: Continent/country/city hierarchy, add Phoenix (no DST), 58 cities total
+0.04: Fix continent selection - replace localeCompare with manual sort (not available in Espruino)
