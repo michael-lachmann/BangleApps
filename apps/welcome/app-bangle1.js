@@ -285,6 +285,12 @@ setWatch(()=>move(1), BTN3, {repeat:true});
 setWatch(()=>{
   // If we're on the last page
   if (sceneNumber == SCENE_COUNT-1) {
+    // Move welcome app to bottom of app list
+    var info = require("Storage").readJSON("welcome.info", 1);
+    if (info) {
+      info.sortorder = 10000; // large number to put it at the end
+      require("Storage").writeJSON("welcome.info", info);
+    }
     load();
   }
 }, BTN2, {repeat:true,edge:"falling"});
