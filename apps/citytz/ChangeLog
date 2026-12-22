@@ -1,1 +1,2 @@
 0.01: Initial version - city-based timezone with DST support
+0.02: Fix City menu not loading - use eval() for settings.js, load Settings after selection
