@@ -12,4 +12,6 @@
       non-multitimer alarms
 0.11: Preserve setUI removal callbacks, e.g. those of showMenu
 0.12: Fix displaying timers that go to next day; add 12h locale support
-0.13: Replace hours/minutes spinners with keyboard time input (H, HH, HMM, or HHMM)
+0.13: Replace hours/minutes spinners with keyboard time input
+      Timers: M, MM, MMSS, or HMMSS (e.g., "30" = 30min, "130" = 1min30sec)
+      Alarms: H, HH, HMM, or HHMM (e.g., "7" = 7:00, "1430" = 14:30)

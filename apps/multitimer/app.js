@@ -293,20 +293,25 @@ function editTimer(idx, a) {
     g.clear();
     require("textinput").input({text:""}).then(result => {
       if (result) {
-        // Parse time input: H, HH, HMM, or HHMM
-        let hrs, mins;
+        // Parse timer input: M, MM, MMSS, or HMMSS
+        let hrs = 0, mins, secs = 0;
         if (result.length <= 2) {
-          // Just hours
-          hrs = parseInt(result);
-          mins = 0;
+          // Just minutes
+          mins = parseInt(result);
         } else if (result.length <= 4) {
-          // HMM or HHMM
-          hrs = parseInt(result.substring(0, result.length - 2));
-          mins = parseInt(result.substring(result.length - 2));
+          // MMSS
+          mins = parseInt(result.substring(0, result.length - 2));
+          secs = parseInt(result.substring(result.length - 2));
+        } else {
+          // HMMSS
+          hrs = parseInt(result.substring(0, result.length - 4));
+          mins = parseInt(result.substring(result.length - 4, result.length - 2));
+          secs = parseInt(result.substring(result.length - 2));
         }
-        if (hrs !== undefined && mins !== undefined && hrs >= 0 && hrs <= 23 && mins >= 0 && mins <= 59) {
+        if (mins !== undefined && hrs >= 0 && mins >= 0 && mins <= 59 && secs >= 0 && secs <= 59) {
           t.hrs = hrs;
           t.mins = mins;
+          t.secs = secs;
           a.timer = encodeTime(t);
         }
       }
