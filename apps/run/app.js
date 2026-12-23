@@ -4,7 +4,7 @@ var Layout = require("Layout");
 var locale = require("locale");
 var fontHeading = "6x8:2";
 var fontValue = B2 ? "6x15:2" : "6x8:3";
-var fontBottom = "6x8:3";
+var fontBottom = B2 ? "6x15:2" : "6x8:2";
 var headingCol = "#888";
 var fixCount = 0;
 var isMenuDisplayed = false;
@@ -168,16 +168,14 @@ for (var i=0;i<statIDs.length;i+=2) {
 // At the bottom put time/GPS state/etc
 lc.push({ type:"h", filly:1, c:[
   {type:"txt", font:fontBottom, label:"GPS", id:"gps", fillx:1, bgCol:"#f00" },
-  {type:"txt", font:fontBottom, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg }
-]});
-lc.push({ type:"h", filly:1, c:[
+  {type:"txt", font:fontBottom, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg },
   {type:"txt", font:fontBottom, label:"---", id:"status", fillx:1 }
 ]});
 // Now calculate the layout
 var layout = new Layout( {
   type:"v", c: lc
 },{lazy:true, btns:[{ label:"---", cb: onStartStop, id:"button"}]});
-layout.button.font = fontBottom;
+layout.button.font = "6x8:2";
 delete lc;
 setStatus(exs.state.active);
 layout.render();
