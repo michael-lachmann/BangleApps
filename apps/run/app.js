@@ -88,7 +88,7 @@ if (units === "imperial") {
 
 function setStatus(running) {
   layout.button.label = running ? "STOP" : "START";
-  layout.status.label = running ? "RUN" : "STOP";
+  layout.status.label = running ? "ON" : "OFF";
   layout.status.bgCol = running ? "#0f0" : "#f00";
   layout.render();
 }
@@ -168,12 +168,12 @@ for (var i=0;i<statIDs.length;i+=2) {
 lc.push({ type:"h", filly:1, c:[
   {type:"txt", font:fontHeading, label:"GPS", id:"gps", fillx:1, bgCol:"#f00" },
   {type:"txt", font:fontHeading, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg },
-  {type:"txt", font:fontHeading, label:"---", id:"status", fillx:1 }
+  {type:"txt", font:"6x8:3", label:"---", id:"status", fillx:1 }
 ]});
 // Now calculate the layout
 var layout = new Layout( {
   type:"v", c: lc
-},{lazy:true, btns:[{ label:"---", cb: onStartStop, id:"button"}]});
+},{lazy:true, btns:[{ label:"---", cb: onStartStop, id:"button", font:"6x8:3"}]});
 delete lc;
 setStatus(exs.state.active);
 layout.render();
