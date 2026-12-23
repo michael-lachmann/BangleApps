@@ -170,7 +170,7 @@ Layout.prototype.render = function (l) {
         var y = l.y+((l.h-gfx.getFontHeight()*lines.length)>>1);
         gfx.drawString(lines.join("\n"), l.x+(l.w>>1), y);
       } else {
-        gfx.setFont(l.font).setFontAlign(0,0,l.r).drawString(l.label, l.x+(l.w>>1), l.y+(l.h>>1));
+        gfx.setFont(l.font).setFontAlign(0,0,l.r).drawString(l.label, l.x+(l.w>>1), l.y+(l.h>>1)+(l.yOffset||0));
       }
     }, "btn":function(l){"ram";
     var x = l.x+(0|l.pad), y = l.y+(0|l.pad),

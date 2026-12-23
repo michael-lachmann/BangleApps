@@ -167,9 +167,9 @@ for (var i=0;i<statIDs.length;i+=2) {
 }
 // At the bottom put time/GPS state/etc
 lc.push({ type:"h", filly:1, c:[
-  {type:"txt", font:fontBottom, label:"GPS", id:"gps", fillx:1, bgCol:"#f00" },
-  {type:"txt", font:fontBottom, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg },
-  {type:"txt", font:fontBottom, label:"---", id:"status", fillx:1 }
+  {type:"txt", font:fontBottom, label:"GPS", id:"gps", fillx:1, bgCol:"#f00", yOffset:1 },
+  {type:"txt", font:fontBottom, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg, yOffset:1 },
+  {type:"txt", font:fontBottom, label:"---", id:"status", fillx:1, yOffset:1 }
 ]});
 // Now calculate the layout
 var layout = new Layout( {
