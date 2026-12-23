@@ -24,3 +24,4 @@
 0.23: Fix side button font size; enlarge all bottom bar text
 0.24: Reduce side button font size; use larger single-line bottom bar
 0.25: Shift bottom bar text down 1px
+0.26: retry shift

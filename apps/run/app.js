@@ -149,7 +149,13 @@ function onStartStop() {
     setStatus(running);
   });
 }
-
+function drawInk(l) {
+  g.setFont(l.font).setFontAlign(0,-1)
+   .drawString(l.label, l.x+(l.w>>1), l.y+((l.h-l.ink)>>1));
+}
+function cell(height, ink, opts) {
+  return Object.assign({type:"custom", render:drawInk, height:height, ink:ink, fillx:1}, opts);
+}
 var lc = [];
 // Load stats in pair by pair
 for (var i=0;i<statIDs.length;i+=2) {
@@ -159,17 +165,17 @@ for (var i=0;i<statIDs.length;i+=2) {
     sa?{type:"txt", font:fontHeading, label:sa.title.toUpperCase(), fillx:1, col:headingCol }:{},
     sb?{type:"txt", font:fontHeading, label:sb.title.toUpperCase(), fillx:1, col:headingCol }:{}
   ]}, { type:"h", filly:1, c:[
-    sa?{type:"txt", font:fontValue, label:sa.getString(), id:sa.id, fillx:1 }:{},
-    sb?{type:"txt", font:fontValue, label:sb.getString(), id:sb.id, fillx:1 }:{}
+    sa?cell(24, 22, {font:fontValue, label:sa.getString(), id:sa.id}):{},
+    sb?cell(24, 22, {font:fontValue, label:sb.getString(), id:sb.id}):{}
   ]});
   if (sa) sa.on('changed', e=>layout[e.id].label = e.getString());
   if (sb) sb.on('changed', e=>layout[e.id].label = e.getString());
 }
 // At the bottom put time/GPS state/etc
 lc.push({ type:"h", filly:1, c:[
-  {type:"txt", font:fontBottom, label:"GPS", id:"gps", fillx:1, bgCol:"#f00", yOffset:1 },
-  {type:"txt", font:fontBottom, label:"00:00", id:"clock", fillx:1, bgCol:g.theme.fg, col:g.theme.bg, yOffset:1 },
-  {type:"txt", font:fontBottom, label:"---", id:"status", fillx:1, yOffset:1 }
+  cell(26, 22, {font:fontBottom, label:"GPS", id:"gps", bgCol:"#f00"}),
+  cell(26, 22, {font:fontBottom, label:"00:00", id:"clock", bgCol:g.theme.fg, col:g.theme.bg}),
+  cell(26, 22, {font:fontBottom, label:"---", id:"status"})
 ]});
 // Now calculate the layout
 var layout = new Layout( {
