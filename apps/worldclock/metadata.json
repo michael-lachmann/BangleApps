@@ -2,7 +2,7 @@
   "id": "worldclock",
   "name": "World Clock",
   "shortName": "World Clock",
-  "version": "0.18",
+  "version": "0.19",
   "author": "computermacgyver",
   "description": "Current time zone plus cities from citytz, with DST support",
   "icon": "app.png",

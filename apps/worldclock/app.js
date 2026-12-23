@@ -31,7 +31,7 @@ function draw() {
 
   // Draw primary time (system timezone)
   var d = new Date();
-  g.setFontAlign(0, 0).setFont("6x8", 5);
+  g.setFontAlign(0, 0).setFont("Vector", 40);
   var timeStr = require("locale").time(d, 1);
   g.clearRect(0, 20, g.getWidth(), 50);
   g.drawString(timeStr, g.getWidth()/2, 35, true);
@@ -40,7 +40,7 @@ function draw() {
   g.setFont("6x8", 2);
   var month = require("locale").month(d, 1);
   var dow = require("locale").dow(d, 1);
-  g.drawString(dow + " " + month + " " + d.getDate(), g.getWidth()/2, 55, true);
+  g.drawString(dow + " " + month + " " + d.getDate(), g.getWidth()/2, 63, true);
 
   // Draw city list
   var y = 80;

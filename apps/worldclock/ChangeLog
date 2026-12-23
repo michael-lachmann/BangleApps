@@ -17,3 +17,4 @@
 0.16: Ensure currently selected city is always shown in display list
 0.17: Always show watch city (guessed from offset if on Automatic)
 0.18: Change type to app
+0.19: Use Vector font for top clock; move date below clock
