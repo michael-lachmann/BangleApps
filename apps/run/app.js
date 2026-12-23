@@ -151,7 +151,7 @@ function onStartStop() {
 }
 function drawInk(l) {
   g.setFont(l.font).setFontAlign(0,-1)
-   .drawString(l.label, l.x+(l.w>>1), l.y+((l.h-l.ink)>>1));
+   .drawString(l.label, l.x+(l.w>>1)+(0|l.dx), l.y+((l.h-l.ink)>>1));
 }
 function cell(height, ink, opts) {
   return Object.assign({type:"custom", render:drawInk, height:height, ink:ink, fillx:1}, opts);
@@ -173,7 +173,7 @@ for (var i=0;i<statIDs.length;i+=2) {
 }
 // At the bottom put time/GPS state/etc
 lc.push({ type:"h", filly:1, c:[
-  cell(26, 22, {font:fontBottom, label:"GPS", id:"gps", bgCol:"#f00"}),
+  cell(26, 22, {font:fontBottom, label:"GPS", id:"gps", dx:-4, bgCol:"#f00"}),
   cell(26, 22, {font:fontBottom, label:"00:00", id:"clock", bgCol:g.theme.fg, col:g.theme.bg}),
   cell(26, 22, {font:fontBottom, label:"---", id:"status"})
 ]});
