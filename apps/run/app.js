@@ -174,7 +174,7 @@ for (var i=0;i<statIDs.length;i+=2) {
 // At the bottom put time/GPS state/etc
 lc.push({ type:"h", filly:1, c:[
   cell(26, 22, {font:fontBottom, label:"GPS", id:"gps", dx:-4, bgCol:"#f00"}),
-  cell(26, 22, {font:fontBottom, label:"00:00", id:"clock", bgCol:g.theme.fg, col:g.theme.bg}),
+  cell(26, 22, {font:fontBottom, label:"00:00", id:"clock", width:66, fillx:0, bgCol:g.theme.fg, col:g.theme.bg}),
   cell(26, 22, {font:fontBottom, label:"---", id:"status"})
 ]});
 // Now calculate the layout
